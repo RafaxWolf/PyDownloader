@@ -1,6 +1,9 @@
-Audio/
+## Folders
+node_modules/
 frontend/
+Audio/
 img/
 *venv/
+
+## Files
 *__init__.py
-node_modules/

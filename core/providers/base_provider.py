@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 class BaseProvider(ABC):
     @abstractmethod
-    def supports(slef, url: str) -> bool:
+    def supports(self, url: str) -> bool:
         pass
 
     @abstractmethod
