@@ -4,13 +4,13 @@ import os
 
 class OGGConverter(BaseConverter):
     def supports(self, format: str) -> bool:
-        return "ogg" in format.lower
+        return "ogg" in format.lower()
     
-    def convert(self, audio_file: str | None):
+    def convert(self, audio_file: str):
         print(f"[+] Converting {audio_file} to ogg...\n")
 
         try:
-            audio = AudioSegment.from_file(audio_file, format="webm", codec="opus")
+            audio = AudioSegment.from_file(audio_file)
             output_file = os.path.splitext(audio_file)[0] + ".ogg"
 
             print(f"[+] Output ogg file will be: {output_file}\n")
@@ -26,7 +26,7 @@ class OGGConverter(BaseConverter):
                     "-map_metadata", "0"
                 ]
             )
-        except Exception:
-            print(f"An exception has ocurred: {Exception}")
 
-        print(f"[+] Conversion to ogg completed: {output_file}\n")
+            print(f"[+] Conversion to ogg completed: {output_file}\n")
+        except Exception as e:
+            print(f"An exception has ocurred: {e}")

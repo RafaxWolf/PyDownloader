@@ -4,6 +4,7 @@ frontend/
 Audio/
 img/
 *venv/
+*__pycache__/
 
 ## Files
 *__init__.py
