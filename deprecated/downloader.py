@@ -7,8 +7,8 @@ Copyright (C) 2026 RafaxWolf
 
 from pytubefix import YouTube
 from pytubefix.cli import on_progress
-from core.utils.audio_converter import convert_to_mp3
-from core.utils.thumbnail_scrapper import thumbnail_downloader
+from pydownloader.core.utils.audio_converter import convert_to_mp3
+from pydownloader.core.utils.thumbnail_scrapper import thumbnail_downloader
 import time
 import sys
 import os

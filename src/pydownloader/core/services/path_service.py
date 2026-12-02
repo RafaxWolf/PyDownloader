@@ -1,4 +1,22 @@
 import os
+import re
+
+INVALID_FILENAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f\x7f]')
+RESERVED_WINDOWS_NAMES = {
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+
+def sanitize_filename(name: str) -> str:
+    name = INVALID_FILENAME_CHARS.sub("", name or "")
+    name = name.strip().rstrip(". ")
+
+    stem = name.partition(".")[0]
+    if stem.upper() in RESERVED_WINDOWS_NAMES:
+        name = "_" + name
+
+    return name or "_"
 
 def existing_path(path):
     if not os.path.exists(path):

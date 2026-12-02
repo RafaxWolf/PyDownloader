@@ -1,4 +1,5 @@
 from core.providers.base_provider import BaseProvider
+from core.services.path_service import sanitize_filename
 
 from pytubefix import YouTube
 from pytubefix.cli import on_progress
@@ -11,7 +12,7 @@ class YouTubeProvider(BaseProvider):
                 or "music.youtube.com" in url
             )
     
-    def download(self, url: str, path: str):
+    def download(self, url: str, path: str): # type: ignore
         print(f"\n[+] Downloading YouTube audio from URL: {url}")
 
         yt = YouTube(url, client="WEB_MUSIC", on_progress_callback=on_progress)
@@ -19,11 +20,12 @@ class YouTubeProvider(BaseProvider):
 
         if audio_stream is None:
             raise ValueError("\n[!] No audio stream found for this video.\n")
-        
-        downloaded_file = audio_stream.download(output_path=path)
+
+        filename = _audio_filename(yt.title, audio_stream)
+        downloaded_file = audio_stream.download(output_path=path, filename=filename)
         print(f"{downloaded_file}")
 
-        print(f"\n[+] Download completed.")
+        print("\n[+] Download completed.")
         print(f"- Title: {yt.title}")
         print(f"- Author: {yt.author}")
         print(f"- Saved at: {downloaded_file}")
@@ -47,4 +49,7 @@ class YouTubeProvider(BaseProvider):
         if audio_stream is None:
             raise ValueError("\n[!] No audio stream found for this video.\n")
         
-        return audio_stream.default_filename
+        return _audio_filename(yt.title, audio_stream)
+
+def _audio_filename(title, audio_stream) -> str:
+    return f"{sanitize_filename(title)}.{audio_stream.subtype}"

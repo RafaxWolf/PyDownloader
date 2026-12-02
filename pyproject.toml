@@ -1,0 +1,33 @@
+[project]
+name = "pydownloader"
+version = "2.0.0"
+description = "Music downloader for YouTube and other platforms"
+readme = "README.md"
+authors = [
+    { name = "RafaxWolf" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+pydownloader = "pydownloader:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src"]
+include = ["src/**/*.py", "tests/unit/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

@@ -1,4 +1,4 @@
-from core.converters.base_converter import BaseConverter
+from pydownloader.core.converters.base_converter import BaseConverter
 from pydub import AudioSegment
 import os
 

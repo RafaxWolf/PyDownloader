@@ -13,7 +13,6 @@ from core.converters.ogg_converter import OGGConverter
 # Services
 from core.services.provider_resolver import get_provider
 from core.services.converter_resolver import get_converter
-from core.services.path_service import verify_path, existing_path
 
 import sys
 import signal
@@ -30,7 +29,7 @@ converters = [
     OGGConverter()
 ]
 
-# Signal Handler for Graceful Exit
+# Exit Handler
 def signal_handler(sig, frame):
     print("\n[!] Search interrupted by user. Exiting...\n")
     sys.exit(0)
@@ -77,16 +76,17 @@ if __name__ == "__main__":
                 converter = get_converter(audio_format, converters)
                 converter.convert(f"Audio/{filename}")
 
-                remove_original = input("[+] Remove original file? (y/n): ").strip().lower()
-                if remove_original == "y":
-                    try:
-                        original_file = f"Audio/{filename}"
-                        os.remove(original_file)
-                        print(f"[+] Original file '{original_file}' removed.\n")
-                    except Exception as e:
-                        print(f"[!] Error removing original file: {e}\n")
+                if(provider != "soundcloud"):
+                    remove_original = input("[+] Remove original file? (y/n): ").strip().lower()
+                    if remove_original == "y":
+                        try:
+                            original_file = f"Audio/{filename}"
+                            os.remove(original_file)
+                            print(f"[+] Original file '{original_file}' removed.\n")
+                        except Exception as e:
+                            print(f"[!] Error removing original file: {e}\n")
 
-                print("[+] Operation completed successfully.\n")
+                    print("[+] Operation completed successfully.\n")
 
             case 2:
                 url = input("[+] Enter URL: ").strip()

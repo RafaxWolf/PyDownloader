@@ -6,7 +6,7 @@ class OGGConverter(BaseConverter):
     def supports(self, format: str) -> bool:
         return "ogg" in format.lower()
     
-    def convert(self, audio_file: str):
+    def convert(self, audio_file: str): # type: ignore
         print(f"[+] Converting {audio_file} to ogg...\n")
 
         try:
